@@ -20,7 +20,7 @@ func main() {
 		if who == "" {
 			who = "(no Goaltend identity)"
 		}
-		fmt.Fprintf(w, "Goaltend Go fixture\nSigned in as: %s\nRequest: %s\n", who, uuid.NewString())
+		fmt.Fprintf(w, "Goaltend Go fixture (push-to-deploy test)\nSigned in as: %s\nRequest: %s\n", who, uuid.NewString())
 	})
 	log.Fatal(http.ListenAndServe(":"+port, nil))
 }
