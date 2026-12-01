@@ -20,7 +20,9 @@ func main() {
 		if who == "" {
 			who = "(no Goaltend identity)"
 		}
+		log.Printf("GET %s from %s", r.URL.Path, who)
 		fmt.Fprintf(w, "Goaltend Go fixture (push-to-deploy test)\nSigned in as: %s\nRequest: %s\n", who, uuid.NewString())
 	})
+	log.Printf("goaltend-fixture-go listening on :%s", port)
 	log.Fatal(http.ListenAndServe(":"+port, nil))
 }
